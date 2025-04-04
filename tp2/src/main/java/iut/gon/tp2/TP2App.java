@@ -13,6 +13,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Optional;
 
 public class TP2App extends Application {
 
@@ -44,7 +45,11 @@ public class TP2App extends Application {
   /** Prépare la fenêtre pour demander confirmation avant fermeture */
   private void prepareFermeture(Stage stage) {
     stage.setOnCloseRequest(event -> {
-      //TODO confirmer ou consommer l'événement
+      Alert confirmer = new Alert(Alert.AlertType.CONFIRMATION,"Voulez vous quitter l'application",ButtonType.YES,ButtonType.NO);
+      ButtonType bouton = confirmer.showAndWait().get();
+      if (bouton != ButtonType.YES) {
+    	  event.consume();
+      }
     });
   }
 
