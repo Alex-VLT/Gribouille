@@ -3,6 +3,7 @@ package iut.gon.tp2;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
@@ -50,7 +51,10 @@ public class TP2App extends Application {
   /** Prépare les actions des boutons */
   private void prepareBoutons() {
     ajouteTout.setOnAction(this::onAjouteTout);
+    ajouteTout.setDisable(false);
     retireTout.setOnAction(this::onRetireTout);
+    retireTout.setDisable(false);
+    
     // TODO actions des deux boutons centraux
   }
 
@@ -65,12 +69,26 @@ public class TP2App extends Application {
   /** Ajoute tous les éléments de droite dans la liste de gauche
    Active le bouton "Ajouter tout" et désactive le bouton "Retirer tout" */
   private void onRetireTout(ActionEvent actionEvent) {
-    //TODO
+	  gauche.getItems().addAll(droite.getItems());
+	  droite.getItems().clear();
   }
 
   /** Prépare les menus et leurs événements */
   private void prepareMenus(MenuBar menus) {
-    //TODO Remplir la barre de menus
+    Menu _Fichiers = new Menu("_Fichiers");
+    Menu _Aide = new Menu("_Aide");
+    MenuItem quitter = new MenuItem("Quitter");
+    MenuItem aPropos = new MenuItem("À propos");
+    _Fichiers.getItems().addAll(quitter);
+    _Aide.getItems().addAll(aPropos);
+    menus.getMenus().addAll(_Fichiers,_Aide);
+    quitter.addEventHandler(ActionEvent.ACTION,event-> Platform.exit() );
+    aPropos.addEventHandler(ActionEvent.ACTION, event-> {
+    	Alert alerte = new Alert(Alert.AlertType.NONE,"Fait par...vous!",ButtonType.CLOSE);
+    	alerte.setTitle("Par qui c'est fait si t'as oublié");
+    	alerte.show();
+    	}
+    );
   }
 
   /**
@@ -78,7 +96,9 @@ public class TP2App extends Application {
    Active le bouton "Ajouter tout"
    */
   private void prepareListe() {
-    //TODO active le bouton "Ajouter tout"
+    String message = new String("Bonsoir je suis à gauche");
+    String message2 = new String ("Bonjour je suis le message numéro 2 et je suis toujours à gauche");
+    gauche.getItems().addAll(message,message2);
   }
 
   private void extraitIds(Scene scene) {
