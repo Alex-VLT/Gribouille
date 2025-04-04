@@ -51,11 +51,24 @@ public class TP2App extends Application {
   /** Prépare les actions des boutons */
   private void prepareBoutons() {
     ajouteTout.setOnAction(this::onAjouteTout);
-    ajouteTout.setDisable(false);
     retireTout.setOnAction(this::onRetireTout);
-    retireTout.setDisable(false);
+    versDroite.addEventHandler(ActionEvent.ACTION, event -> {
+    	int index = gauche.getSelectionModel().getSelectedIndex();
+    	if (index != -1) {
+    		droite.getItems().add(gauche.getItems().get(index));
+    		gauche.getItems().remove(index);
+    		gauche.getSelectionModel().clearSelection();
+    	}
+    });
     
-    // TODO actions des deux boutons centraux
+    versGauche.addEventHandler(ActionEvent.ACTION, event -> {
+    	int index = droite.getSelectionModel().getSelectedIndex();
+    	if (index != -1) {
+    		gauche.getItems().add(droite.getItems().get(index));
+    		droite.getItems().remove(index);
+    		droite.getSelectionModel().clearSelection();
+    	}
+    });
   }
 
   /** Ajoute tous les éléments de gauche dans la liste de droite
@@ -63,7 +76,8 @@ public class TP2App extends Application {
   private void onAjouteTout(ActionEvent actionEvent) {
     droite.getItems().addAll(gauche.getItems());
     gauche.getItems().clear();
-    //TODO active/désactive les boutons
+    retireTout.setDisable(false);
+	ajouteTout.setDisable(true);
   }
 
   /** Ajoute tous les éléments de droite dans la liste de gauche
@@ -71,6 +85,9 @@ public class TP2App extends Application {
   private void onRetireTout(ActionEvent actionEvent) {
 	  gauche.getItems().addAll(droite.getItems());
 	  droite.getItems().clear();
+	  retireTout.setDisable(true);
+	  ajouteTout.setDisable(false);
+
   }
 
   /** Prépare les menus et leurs événements */
@@ -99,6 +116,7 @@ public class TP2App extends Application {
     String message = new String("Bonsoir je suis à gauche");
     String message2 = new String ("Bonjour je suis le message numéro 2 et je suis toujours à gauche");
     gauche.getItems().addAll(message,message2);
+    ajouteTout.setDisable(false);
   }
 
   private void extraitIds(Scene scene) {
