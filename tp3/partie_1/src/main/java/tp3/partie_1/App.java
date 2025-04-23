@@ -17,17 +17,16 @@ public class App extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("GrilleControlleur"), 640, 480);
+    	GrilleModel grillModel = new GrilleModel();
+    	GrilleController grille = new GrilleController(grillModel);
+        scene = new Scene(loadFXML("GrilleControlleur", grille), 640, 480);
         stage.setScene(scene);
         stage.show();
     }
 
-    static void setRoot(String fxml) throws IOException {
-        scene.setRoot(loadFXML(fxml));
-    }
-
-    private static Parent loadFXML(String fxml) throws IOException {
+    private static Parent loadFXML(String fxml,GrilleController grille) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource(fxml + ".fxml"));
+        fxmlLoader.setController(grille);
         return fxmlLoader.load();
     }
 
