@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import javafx.beans.property.SimpleStringProperty;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -24,7 +25,8 @@ public class GrilleController implements Initializable{
 		grille.setStyle("-fx-background-color: seashell");
 		for (int i = 0;i<3;i++) {
 			for (int j = 0; j < 3;j++) {
-				Label ajout = new Label(grilleModel.getCase(i, j));
+				Label ajout = new Label(this.grilleModel.getCase(i, j).getValue());
+				ajout.textProperty().bind(grilleModel.getCase(i,j));
 				ajout.setMaxSize(1000, 1000);
 				ajout.setAlignment(Pos.CENTER);
 				int i2 = i;
@@ -32,11 +34,10 @@ public class GrilleController implements Initializable{
 				ajout.addEventHandler(MouseEvent.MOUSE_CLICKED, new EventHandler<>(){
 					@Override
 					public void handle(MouseEvent event) {
-						ajout.setText("Bonjour");
 						grilleModel.setCase(i2,j2,"Bonjour");
 						}
 				});
-				grille.add(ajout, i, j);
+				grille.add(ajout, j,i);
 			}
 		}
 	}
