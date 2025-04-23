@@ -1,0 +1,18 @@
+package tp3.partie_1;
+
+import java.io.IOException;
+import java.net.URL;
+import java.util.ResourceBundle;
+
+import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
+import javafx.scene.layout.GridPane;
+
+public class GrilleController implements Initializable{
+	private @FXML GridPane grille;
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		grille.setStyle("-fx-background-color: seashell");
+	}
+}

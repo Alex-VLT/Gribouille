@@ -1,0 +1,7 @@
+module tp3.partie_1 {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+    opens tp3.partie_1 to javafx.fxml;
+    exports tp3.partie_1;
+}
