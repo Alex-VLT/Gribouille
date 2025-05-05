@@ -14,6 +14,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
 
 import java.io.IOException;
+import java.lang.ModuleLayer.Controller;
 import java.net.URL;
 import java.util.Optional;
 import java.util.ResourceBundle;
@@ -25,6 +26,11 @@ public class GrilleController implements Initializable {
 
   public GrilleController() {
     this.modele =  new GrilleModel();
+  }
+  
+  public GrilleController(Scores score) {
+	  this.modele = new GrilleModel();
+	  this.table = score;
   }
 
   private @FXML GridPane grille;
@@ -78,9 +84,17 @@ public class GrilleController implements Initializable {
   public void onMenuNouvelle(ActionEvent evt) {
     modele.nouvellePartie();
   }
+  
   @FXML
-  public void onMenuTable(ActionEvent evt) {
-    //TODO appeler la table des scores
+  public void onMenuTable(ActionEvent evt) throws IOException {
+	  URL url = new URL("../../../../ressources/iut/gon/tp4/table.fxml");
+	  FXMLLoader FXML = new FXMLLoader();
+	  FXML.load(url);
+	  TableController control = FXML.getController();
+	  control.setScores(this.table);
+	  
+	  
+	  
   }
 
   @FXML
