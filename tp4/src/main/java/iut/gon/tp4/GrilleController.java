@@ -6,12 +6,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextInputDialog;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.text.Font;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.lang.ModuleLayer.Controller;
@@ -75,9 +78,27 @@ public class GrilleController implements Initializable {
   }
 
   private void onGagne(String joueur) {
-    //TODO demander le nom du joueur
-    //TODO modifier scores
-    //TODO appeler la table des scores
+	String result = null;
+    if (joueur != null) {
+    	TextInputDialog dialogue = new TextInputDialog();
+    	dialogue.setTitle("Gagnant");
+    	dialogue.setHeaderText("Donnez le nom du gagnant :");
+    	dialogue.setContentText("Nom du joueur :");
+    	dialogue.showAndWait();
+    	result = dialogue.getResult();
+    	this.table.ajouteVictoire(result);
+    }
+    else {
+    	this.table.ajouteNulle();
+    }
+    try {
+		onMenuTable(null);
+	} catch (IOException e) {
+		// TODO Auto-generated catch block
+		e.printStackTrace();
+	}
+    
+    
   }
 
   @FXML
@@ -87,11 +108,13 @@ public class GrilleController implements Initializable {
   
   @FXML
   public void onMenuTable(ActionEvent evt) throws IOException {
-	  URL url = new URL("../../../../ressources/iut/gon/tp4/table.fxml");
-	  FXMLLoader FXML = new FXMLLoader();
-	  FXML.load(url);
+	  FXMLLoader FXML = new FXMLLoader(Scores.class.getResource("table.fxml"));
+	  FXML.load();
 	  TableController control = FXML.getController();
 	  control.setScores(this.table);
+	  Parent root = FXML.getRoot();
+	  grille.getScene().setRoot(root);
+	  
 	  
 	  
 	  

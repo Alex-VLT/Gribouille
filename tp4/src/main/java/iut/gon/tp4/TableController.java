@@ -1,9 +1,11 @@
 package iut.gon.tp4;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -19,8 +21,11 @@ public class TableController {
   @FXML public TableView<Scores.Entree> table;
 
 
-  public void onFermer(ActionEvent event) {
-    //TODO appeler la grille
+  public void onFermer(ActionEvent event) throws IOException {
+	  GrilleController grille = new GrilleController(scores);
+	  FXMLLoader fxml = new FXMLLoader(Morpion.class.getResource("grille.fxml"));
+	  fxml.setController(grille);
+	  table.getScene().setRoot(fxml.load());
   }
 
   public void onReinit(ActionEvent event) {
