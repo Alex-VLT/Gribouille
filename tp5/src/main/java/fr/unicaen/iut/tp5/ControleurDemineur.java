@@ -74,6 +74,8 @@ public class ControleurDemineur implements Initializable{
 		for (int i = 0; i < Integer.valueOf(userdata[0]);i++) {
 			gridPane.getColumnConstraints().add(new ColumnConstraints(32));
 		}
+		this.nbInconnus.setText(String.valueOf(model.getNbInconnues()));
+		this.nbMarques.setText(String.valueOf(model.getNbMarques()));
 	}
 
 }

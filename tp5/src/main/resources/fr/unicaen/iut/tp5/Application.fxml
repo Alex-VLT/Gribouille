@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 
 
-<BorderPane fx:id="BorderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller = "ControleurDemineur">
+<BorderPane fx:id="BorderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller = "fr.unicaen.iut.tp5.ControleurDemineur">
    <top>
       <VBox fx:id="Vbox" prefHeight="68.0" prefWidth="600.0" BorderPane.alignment="CENTER">
          <children>
@@ -28,23 +28,23 @@
                 </Menu>
                 <Menu mnemonicParsing="false" text="Difficulté">
                      <items>
-                        <RadioMenuItem fx:id = "Facile" mnemonicParsing="false" text="Facile" userdata = "10;10;10">
+                        <RadioMenuItem fx:id = "facile" mnemonicParsing="false" text="Facile" userData = "10;10;10">
                            <toggleGroup>
-                              <ToggleGroup fx:id="Difficulté" />
+                              <ToggleGroup fx:id="difficulté" />
                            </toggleGroup>
                         </RadioMenuItem>
-                        <RadioMenuItem fx:id = "Moyen" mnemonicParsing="false" text="Moyen" toggleGroup="$Difficulté" userdata = "20;20;50" />
-                        <RadioMenuItem fx:id = "Difficile" mnemonicParsing="false" text="Difficile" toggleGroup="$Difficulté" userdata = "30;20;100" />
+                        <RadioMenuItem fx:id = "moyen" mnemonicParsing="false" text="Moyen" toggleGroup="$difficulté" userData = "20;20;50" />
+                        <RadioMenuItem fx:id = "difficile" mnemonicParsing="false" text="Difficile" toggleGroup="$difficulté" userData = "30;20;100" />
                      </items>
                 </Menu>
               </menus>
             </MenuBar>
             <HBox fx:id="Hbox" prefHeight="70.0" prefWidth="600.0">
                <children>
-                  <Label fx:id="Label1" prefHeight="55.0" prefWidth="141.0" text="Nombre d'inconnues" />
-                  <TextField fx:id="TexteField1" prefHeight="55.0" prefWidth="168.0" />
-                  <Label fx:id="Label2" prefHeight="55.0" prefWidth="154.0" text="Nombres de marques" />
-                  <TextField fx:id="TexteField2" prefHeight="71.0" prefWidth="156.0" />
+                  <Label fx:id="label1" prefHeight="55.0" prefWidth="141.0" text="Nombre d'inconnues" />
+                  <TextField fx:id="nbInconnus" editable="false" focusTraversable="false" prefHeight="55.0" prefWidth="168.0" />
+                  <Label fx:id="label2" prefHeight="55.0" prefWidth="154.0" text="Nombres de marques" />
+                  <TextField fx:id="nbMarques" editable="false" focusTraversable="false" prefHeight="71.0" prefWidth="156.0" />
                </children>
             </HBox>
          </children>
