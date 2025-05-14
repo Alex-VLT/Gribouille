@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Point3D?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<BorderPane fx:id="BorderPane" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller = "ControleurDemineur">
+   <top>
+      <VBox fx:id="Vbox" prefHeight="68.0" prefWidth="600.0" BorderPane.alignment="CENTER">
+         <children>
+            <MenuBar fx:id="MenuBar">
+              <menus>
+                <Menu mnemonicParsing="false" text="Jeu">
+                     <items>
+                        <MenuItem mnemonicParsing="false" text="Quitter" />
+                     </items>
+                </Menu>
+                <Menu mnemonicParsing="false" text="Difficulté">
+                     <items>
+                        <RadioMenuItem fx:id = "Facile" mnemonicParsing="false" text="Facile" userdata = "10;10;10">
+                           <toggleGroup>
+                              <ToggleGroup fx:id="Difficulté" />
+                           </toggleGroup>
+                        </RadioMenuItem>
+                        <RadioMenuItem fx:id = "Moyen" mnemonicParsing="false" text="Moyen" toggleGroup="$Difficulté" userdata = "20;20;50" />
+                        <RadioMenuItem fx:id = "Difficile" mnemonicParsing="false" text="Difficile" toggleGroup="$Difficulté" userdata = "30;20;100" />
+                     </items>
+                </Menu>
+              </menus>
+            </MenuBar>
+            <HBox fx:id="Hbox" prefHeight="70.0" prefWidth="600.0">
+               <children>
+                  <Label fx:id="Label1" prefHeight="55.0" prefWidth="141.0" text="Nombre d'inconnues" />
+                  <TextField fx:id="TexteField1" prefHeight="55.0" prefWidth="168.0" />
+                  <Label fx:id="Label2" prefHeight="55.0" prefWidth="154.0" text="Nombres de marques" />
+                  <TextField fx:id="TexteField2" prefHeight="71.0" prefWidth="156.0" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <GridPane fx:id="gridPane" gridLinesVisible="true" BorderPane.alignment="CENTER">
+         
+      </GridPane>
+   </center>
+</BorderPane>
