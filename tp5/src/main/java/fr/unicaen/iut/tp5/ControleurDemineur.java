@@ -15,6 +15,7 @@ import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.TextField;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Background;
 import javafx.scene.layout.BackgroundFill;
@@ -104,7 +105,9 @@ public class ControleurDemineur implements Initializable{
 				l.addEventHandler(MouseEvent.MOUSE_CLICKED,new EventHandler<MouseEvent>() {
 					@Override
 					public void handle(MouseEvent event) {
-						if (event.isPrimaryButtonDown()) {
+						MouseButton button = event.getButton();
+						
+						if (button == MouseButton.PRIMARY) {
 							if (l.getBackground() == libre);
 							else {
 								model.revele(ligne2, colonne2);
@@ -117,7 +120,7 @@ public class ControleurDemineur implements Initializable{
 								l.setText(model.getText(ligne2, colonne2));
 							}
 						}
-						else if (event.isSecondaryButtonDown()){
+						else if (button == MouseButton.SECONDARY){
 							model.marque(ligne2, colonne2);
 							l.setBackground(marquée);
 							l.setText(model.getText(ligne2, colonne2));
