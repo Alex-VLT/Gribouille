@@ -97,7 +97,7 @@ public class ControleurDemineur implements Initializable{
 			for (int colonne = 0; colonne < Integer.valueOf(userdata[0]);colonne++) {
 				Label l =  new Label();
 				l.setBackground(inconnu);
-				l.setText("?");
+				l.setText(model.getText(ligne, colonne));
 				l.setTextAlignment(TextAlignment.CENTER);
 				l.setPrefSize(31, 31);
 				int ligne2 = ligne;
@@ -105,27 +105,44 @@ public class ControleurDemineur implements Initializable{
 				l.addEventHandler(MouseEvent.MOUSE_CLICKED,new EventHandler<MouseEvent>() {
 					@Override
 					public void handle(MouseEvent event) {
+						if (model.estPerdu()) {
+							event.consume();
+						}
 						MouseButton button = event.getButton();
-						
-						if (button == MouseButton.PRIMARY) {
-							if (l.getBackground() == libre);
-							else {
-								model.revele(ligne2, colonne2);
-								if(model.estPerdu()) {
-									l.setBackground(echec);
+						if (event.isConsumed()) {
+							
+						}
+						else {
+							if (button == MouseButton.PRIMARY) {
+								if (l.getBackground() == libre);
+								else {
+									model.revele(ligne2, colonne2);
+									if(model.estPerdu()) {
+										l.setBackground(echec);
+										
+									}
+									else {
+										l.setBackground(libre);
+									}
+									l.setText(model.getText(ligne2, colonne2));
+								}
+							}
+							else if (button == MouseButton.SECONDARY){
+								if (l.getBackground() == libre || l.getBackground() == echec);
+								else if (l.getBackground() == marquée) {
+									model.marque(ligne2, colonne2);
+									l.setBackground(inconnu);
+									l.setText(model.getText(ligne2, colonne2));
 								}
 								else {
-									l.setBackground(libre);
+									model.marque(ligne2, colonne2);
+									l.setBackground(marquée);
+									l.setText(model.getText(ligne2, colonne2));
 								}
-								l.setText(model.getText(ligne2, colonne2));
+								
 							}
+							
 						}
-						else if (button == MouseButton.SECONDARY){
-							model.marque(ligne2, colonne2);
-							l.setBackground(marquée);
-							l.setText(model.getText(ligne2, colonne2));
-						}
-						
 					}
 					
 				});
