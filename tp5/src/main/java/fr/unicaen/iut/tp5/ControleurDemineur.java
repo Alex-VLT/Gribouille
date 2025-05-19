@@ -57,10 +57,10 @@ public class ControleurDemineur implements Initializable{
 	@FXML
 	private GridPane gridPane;
 	
-	private static final Background inconnu = new Background (new BackgroundFill(Color.AQUA,CornerRadii.EMPTY,Insets.EMPTY));
-	private static final Background libre = new Background (new BackgroundFill(Color.LIGHTGRAY,CornerRadii.EMPTY,Insets.EMPTY));
-	private static final Background echec = new Background (new BackgroundFill(Color.RED,CornerRadii.EMPTY,Insets.EMPTY));
-	private static final Background marquée = new Background (new BackgroundFill(Color.LEMONCHIFFON,CornerRadii.EMPTY,Insets.EMPTY));
+	private static  Background inconnu = new Background (new BackgroundFill(Color.AQUA,CornerRadii.EMPTY,Insets.EMPTY));
+	private static  Background libre = new Background (new BackgroundFill(Color.LIGHTGRAY,CornerRadii.EMPTY,Insets.EMPTY));
+	private static  Background echec = new Background (new BackgroundFill(Color.RED,CornerRadii.EMPTY,Insets.EMPTY));
+	private static  Background marquée = new Background (new BackgroundFill(Color.LEMONCHIFFON,CornerRadii.EMPTY,Insets.EMPTY));
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
@@ -93,28 +93,40 @@ public class ControleurDemineur implements Initializable{
 		this.nbInconnus.setText(String.valueOf(model.getNbInconnues()));
 		this.nbMarques.setText(String.valueOf(model.getNbMarques()));
 		for (int ligne = 0; ligne < Integer.valueOf(userdata[1]);ligne++) {
-			for (int colonne = 0; colonne < Integer.valueOf(userdata[0]);ligne++) {
+			for (int colonne = 0; colonne < Integer.valueOf(userdata[0]);colonne++) {
 				Label l =  new Label();
 				l.setBackground(inconnu);
 				l.setText("?");
 				l.setTextAlignment(TextAlignment.CENTER);
 				l.setPrefSize(31, 31);
-				l.setOnMousePressed(new EventHandler<MouseEvent>() {
-
+				int ligne2 = ligne;
+				int colonne2 = colonne;
+				l.addEventHandler(MouseEvent.MOUSE_CLICKED,new EventHandler<MouseEvent>() {
 					@Override
 					public void handle(MouseEvent event) {
 						if (event.isPrimaryButtonDown()) {
-							model.revele(ligne, colonne);
-							l.setBackground(libre);
+							if (l.getBackground() == libre);
+							else {
+								model.revele(ligne2, colonne2);
+								if(model.estPerdu()) {
+									l.setBackground(echec);
+								}
+								else {
+									l.setBackground(libre);
+								}
+								l.setText(model.getText(ligne2, colonne2));
+							}
 						}
-						else {
-							model.marque(ligne, colonne);
+						else if (event.isSecondaryButtonDown()){
+							model.marque(ligne2, colonne2);
 							l.setBackground(marquée);
+							l.setText(model.getText(ligne2, colonne2));
 						}
 						
 					}
 					
 				});
+				gridPane.add(l, colonne2, ligne2);
 			}
 		}
 	}
