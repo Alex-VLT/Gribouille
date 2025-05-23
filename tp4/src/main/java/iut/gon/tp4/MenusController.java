@@ -48,9 +48,10 @@ public class MenusController {
 	    Platform.exit();
 	  }
 	  
-	  public void setParams(GrilleModel modele,Scores table) {
+	  public void setParams(GrilleModel modele,Scores table,GridPane grille) {
 		  this.modele = modele;
 		  this.table = table;
+		  this.grille = grille;
 		  
 	  }
 }

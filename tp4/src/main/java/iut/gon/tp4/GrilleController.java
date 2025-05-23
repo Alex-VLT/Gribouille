@@ -23,7 +23,8 @@ import java.util.Optional;
 import java.util.ResourceBundle;
 
 public class GrilleController implements Initializable {
-	private @FXML MenusController menusController;
+	@FXML 
+	private  MenusController menusController;
   private GrilleModel modele;
   private Scores table;
 
@@ -59,8 +60,7 @@ public class GrilleController implements Initializable {
         label.setFont(Font.font(24));
       }
     joueur.textProperty().bind(modele.texteJoueur);
-    menusController = new MenusController();
-    menusController.setParams(modele, table);
+    menusController.setParams(modele, table,grille);
   }
 
   public void joueCase(int lg, int col) {
