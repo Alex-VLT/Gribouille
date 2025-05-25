@@ -51,7 +51,7 @@ public class FactureController implements Initializable {
     // j'ai cherché sur internet un exemple pour un objet comme un produit 
     // Et pas un entier car faire comme la ligne d'avant faisait afficher toutes les propriétés de produit
     // j'avais pas vu que sur le sujet ça expliquait
-    produit.setCellValueFactory(ligne -> ligne.getValue().produitProperty());
+    produit.setCellValueFactory(colonne -> colonne.getValue().produitProperty());
     Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>> callback2 = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number> >(){
 
         @Override
@@ -61,8 +61,8 @@ public class FactureController implements Initializable {
     }; // j'ai été aidé pour cette partie par un ami qui a été aidé par Jacquier pour cette partie
     // car dcp j'avais pas du tout fait ça mais cela ne marchait pas lors du changement de produit
     prixUnitaire.setCellValueFactory(callback2);    
-    totalHT.setCellValueFactory(ligne -> ligne.getValue().totalHTProperty());
-    totalTTC.setCellValueFactory(ligne -> ligne.getValue().totalTTCProperty());
+    totalHT.setCellValueFactory(colonne -> colonne.getValue().totalHTProperty());
+    totalTTC.setCellValueFactory(colonne -> colonne.getValue().totalTTCProperty());
     qte.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
     StringConverter<Produit> conversion = new StringConverter<Produit>() {
     	@Override
@@ -86,7 +86,9 @@ public class FactureController implements Initializable {
     ObservableList<Produit> liste = FXCollections.observableArrayList(FabriqueProduits.getProduits()); // Merci pour l'aide sur le sujet
     produit.setCellFactory(ChoiceBoxTableCell.forTableColumn(conversion,liste));
     // Resultat cela marche mais mon prix unitaire ne change pas donc je vais le modifier 
-  }
+    totalHT.setCellFactory(colonne -> new CelluleMonétaire()); 
+    totalTTC.setCellFactory(colonne -> new CelluleMonétaire());  
+    }
 
   public void onAjouter(ActionEvent actionEvent) {
 	  Random random = new Random();
