@@ -14,6 +14,7 @@ import javafx.event.ActionEvent;
 import javafx.fxml.Initializable;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableColumn.CellDataFeatures;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ChoiceBoxTableCell;
@@ -50,9 +51,40 @@ public class FactureController implements Initializable {
     // Et pas un entier car faire comme la ligne d'avant faisait afficher toutes les propriétés de produit
     // j'avais pas vu que sur le sujet ça expliquait
     produit.setCellValueFactory(ligne -> ligne.getValue().produitProperty());
-    prixUnitaire.setCellValueFactory(ligne -> Bindings.selectFloat(ligne.getValue().getProduit(), "prix"));
+    Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number>> callback2 = new Callback<TableColumn.CellDataFeatures<Ligne, Number>, ObservableValue<Number> >(){
+
+        @Override
+        public ObservableValue<Number> call(CellDataFeatures<Ligne, Number> param) {
+            return Bindings.select(param.getValue().produitProperty(), "prix");
+        }
+    }; // j'ai été aidé pour cette partie par un ami qui a été aidé par Jacquier pour cette partie
+    // car dcp j'avais pas du tout fait ça mais cela ne marchait pas lors du changement de produit
+    prixUnitaire.setCellValueFactory(callback2);    
     totalHT.setCellValueFactory(ligne -> ligne.getValue().totalHTProperty());
     totalTTC.setCellValueFactory(ligne -> ligne.getValue().totalTTCProperty());
+    qte.setCellFactory(TextFieldTableCell.forTableColumn(new IntegerStringConverter()));
+    StringConverter<Produit> conversion = new StringConverter<Produit>() {
+    	@Override
+    	public String toString(Produit produit) {
+    		return produit.getNom();
+    	}
+    	
+    	@Override
+    	public Produit fromString(String nomProduit) {
+    		for (int i = 0; i < FabriqueProduits.getProduits().size();i++) {
+    			if(FabriqueProduits.getProduits().get(i).getNom() == nomProduit) {
+    				return FabriqueProduits.getProduits().get(i);
+    			}
+    		}
+    		return null;
+    	}
+    };
+    // Comme ça veut pas marcher avec cette ligne : 
+    // produit.setCellFactory(ChoiceBoxTableCell.forTableColumn(conversion,FabriqueProduits.getProduits()));
+    // faut convertir la list en Observable List du coup je fais une ligne en plus 
+    ObservableList<Produit> liste = FXCollections.observableArrayList(FabriqueProduits.getProduits()); // Merci pour l'aide sur le sujet
+    produit.setCellFactory(ChoiceBoxTableCell.forTableColumn(conversion,liste));
+    // Resultat cela marche mais mon prix unitaire ne change pas donc je vais le modifier 
   }
 
   public void onAjouter(ActionEvent actionEvent) {
