@@ -1,6 +1,7 @@
 package fr.iutgon.tp6.modele;
 
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.FloatBinding;
 import javafx.beans.binding.NumberExpression;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -16,8 +17,13 @@ public class Ligne {
 
   /** Construit une ligne de facture */
   public Ligne(int qte, Produit produit) {
-    //TODO préparer la ligne
-  }
+    this.qte = new SimpleIntegerProperty(qte);
+    this.produit = new SimpleObjectProperty<>(produit);
+    FloatBinding prix = Bindings.selectFloat(this.produit, "prix");
+    this.totalHT = this.qte.multiply(prix);
+    FloatBinding tva = Bindings.createFloatBinding(() -> this.produit.get().getTva(), this.produit);
+    this.totalTTC = this.totalHT.multiply(tva);
+    }
 
   @Override
   public boolean equals(Object obj) {
