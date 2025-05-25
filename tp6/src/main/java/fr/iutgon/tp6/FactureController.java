@@ -4,6 +4,7 @@ import fr.iutgon.tp6.modele.FabriqueProduits;
 import fr.iutgon.tp6.modele.Ligne;
 import fr.iutgon.tp6.modele.Produit;
 import javafx.beans.binding.Bindings;
+import javafx.beans.binding.FloatBinding;
 import javafx.beans.binding.NumberExpression;
 import javafx.beans.property.ReadOnlyIntegerWrapper;
 import javafx.beans.value.ObservableValue;
@@ -91,5 +92,10 @@ public class FactureController implements Initializable {
 	  Random random = new Random();
 	  Ligne ligne = new Ligne(random.nextInt(15) + 1,FabriqueProduits.getProduits().get(2));
 	  this.table.getItems().add(ligne);
+	  NumberExpression  total = this.table.getItems().get(0).totalTTCProperty();
+	  for (int i = 1;i < this.table.getItems().size();i++) {
+		  total = Bindings.add(total,this.table.getItems().get(i).totalTTCProperty());
+	  }
+	  sommeFacture.textProperty().bind(Bindings.format("%.2f €", total));
   }
 }
