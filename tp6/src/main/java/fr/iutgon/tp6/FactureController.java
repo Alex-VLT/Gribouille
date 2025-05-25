@@ -45,7 +45,14 @@ public class FactureController implements Initializable {
    */
   @Override
   public void initialize(URL location, ResourceBundle resources) {
-    //TODO préparer la table
+    qte.setCellValueFactory(new PropertyValueFactory<>("qte"));
+    // j'ai cherché sur internet un exemple pour un objet comme un produit 
+    // Et pas un entier car faire comme la ligne d'avant faisait afficher toutes les propriétés de produit
+    // j'avais pas vu que sur le sujet ça expliquait
+    produit.setCellValueFactory(ligne -> ligne.getValue().produitProperty());
+    prixUnitaire.setCellValueFactory(ligne -> Bindings.selectFloat(ligne.getValue().getProduit(), "prix"));
+    totalHT.setCellValueFactory(ligne -> ligne.getValue().totalHTProperty());
+    totalTTC.setCellValueFactory(ligne -> ligne.getValue().totalTTCProperty());
   }
 
   public void onAjouter(ActionEvent actionEvent) {
