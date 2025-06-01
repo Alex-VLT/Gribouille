@@ -104,7 +104,8 @@
       </GridPane>
    </bottom>
    <center>
-      <Pane BorderPane.alignment="CENTER" />
+      <Pane BorderPane.alignment="CENTER">
+      </Pane>
    </center>
    <right>
       <VBox prefHeight="592.0" prefWidth="168.0" BorderPane.alignment="CENTER">
