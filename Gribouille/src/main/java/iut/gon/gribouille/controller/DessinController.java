@@ -9,6 +9,7 @@ import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 
 public class DessinController implements Initializable {
 	
@@ -30,6 +31,8 @@ public class DessinController implements Initializable {
 		canvas.heightProperty().bind(pane.heightProperty());
 		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
 			for(Figure figure : controller.dessin.getFigures()) {
+				Color couleur = Color.web(figure.getCouleur());
+				canvas.getGraphicsContext2D().setStroke(couleur);
 				for (int i = 1; i < figure.getPoints().size(); i++) {
 					canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i-1).getX(), figure.getPoints().get(i-1).getY(), figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY());
 				}
@@ -37,6 +40,8 @@ public class DessinController implements Initializable {
 		});
 		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
 			for(Figure figure : controller.dessin.getFigures()) {
+				Color couleur = Color.web(figure.getCouleur());
+				canvas.getGraphicsContext2D().setStroke(couleur);
 				for (int i = 1; i < figure.getPoints().size(); i++) {
 					canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i-1).getX(), figure.getPoints().get(i-1).getY(), figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY());
 				}
@@ -62,5 +67,9 @@ public class DessinController implements Initializable {
 	
 	public void onMouseDrag(MouseEvent event) {
 		controller.onMouseDrag(event);
+	}
+	
+	public void setEpaisseur(int epaisseur) {
+		canvas.getGraphicsContext2D().setLineWidth(epaisseur);
 	}
 }

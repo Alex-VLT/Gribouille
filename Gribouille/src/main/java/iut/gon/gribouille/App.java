@@ -4,6 +4,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.canvas.Canvas;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.scene.canvas.Canvas;
@@ -44,6 +45,9 @@ public class App extends Application {
         	}
         });
         stage.titleProperty().bind(dessin.nomDuFichierProperty());
+        stage.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
+        	controller.onKeyPressed(event.getText());
+        });
     }
 
     static void setRoot(String fxml) throws IOException {

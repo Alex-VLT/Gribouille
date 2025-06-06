@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<VBox prefHeight="592.0" prefWidth="168.0" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.CouleursController" >
+<VBox prefHeight="592.0" prefWidth="168.0" fx:id ="vbox" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.CouleursController" >
          <children>
             <ColorPicker fx:id="colorpicker" prefHeight="26.0" prefWidth="160.0" />
             <TilePane alignment="TOP_CENTER" prefHeight="552.0" prefWidth="168.0" style="-fx-background-color: lightgrey;" VBox.vgrow="ALWAYS">

@@ -14,8 +14,8 @@ public class OutilCrayon extends Outil {
 	}
 
 	@Override
-	public void onMoussPress(MouseEvent event) {
-			trace = new Trace(1,"black",event.getX(),event.getY());
+	public void onMousePress(MouseEvent event) {
+			trace = new Trace(controller.epaisseur.get(),controller.couleur.getValue().toString(),event.getX(),event.getY());
 			controller.dessin.addFigure(trace);
 	}
 

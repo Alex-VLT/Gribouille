@@ -8,6 +8,7 @@ import javafx.beans.value.ChangeListener;
 import javafx.beans.value.ObservableValue;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
@@ -22,6 +23,37 @@ public class MenusController implements Initializable{
 	
 	@FXML
 	private ToggleGroup outils;
+	
+	@FXML
+	private ToggleGroup épaisseur;
+	
+	@FXML
+	private RadioMenuItem epaisseur1;
+
+	@FXML
+	private RadioMenuItem epaisseur2;
+
+	@FXML
+	private RadioMenuItem epaisseur3;
+
+	@FXML
+	private RadioMenuItem epaisseur4;
+
+	@FXML
+	private RadioMenuItem epaisseur5;
+
+	@FXML
+	private RadioMenuItem epaisseur6;
+
+	@FXML
+	private RadioMenuItem epaisseur7;
+
+	@FXML
+	private RadioMenuItem epaisseur8;
+
+	@FXML
+	private RadioMenuItem epaisseur9;
+
 	
 	private Controller controller;
 	
@@ -46,6 +78,14 @@ public class MenusController implements Initializable{
 				else if (newValue == etoile) {
 					controller.onEtoile();
 				}
+			}
+		});
+		épaisseur.selectedToggleProperty().addListener(new ChangeListener<Toggle>() {
+
+			@Override
+			public void changed(ObservableValue<? extends Toggle> observable, Toggle oldValue, Toggle newValue) {
+				int epaisseur = Integer.parseInt(((MenuItem) newValue).getText());
+		        controller.setEpaisseur(epaisseur);
 			}
 		});
 	}
