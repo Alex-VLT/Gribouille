@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.GribouilleController">
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
@@ -106,7 +106,7 @@
    </bottom>
    <center>
       <Pane fx:id="pane" BorderPane.alignment="CENTER">
-          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0"/>
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged"/>
       </Pane>
    </center>
    <right>
