@@ -13,6 +13,7 @@ import javafx.scene.layout.Pane;
 import java.io.IOException;
 
 import iut.gon.gribouille.Dialogues;
+import iut.gon.gribouille.modele.Dessin;
 
 /**
  * JavaFX App
@@ -22,10 +23,18 @@ public class App extends Application {
     private static Scene scene;
     private double prevY;
     private double prevX;
+    
+    private GribouilleController controller;
 
     @Override
     public void start(Stage stage) throws IOException {
-        scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
+    	FXMLLoader fxmlLoader = new FXMLLoader(App.class.getResource("CadreGribouille.fxml"));
+    	Parent root = fxmlLoader.load();
+    	scene = new Scene(root,640,480);
+    	controller = fxmlLoader.getController();
+    	
+        Dessin dessin = new Dessin();
+        controller.setDessin(dessin);
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
@@ -33,16 +42,7 @@ public class App extends Application {
         		event.consume();
         	}
         });
-        Canvas dessin = (Canvas) scene.lookup("Canvas");
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
-        	prevX = event.getX();
-        	prevY = event.getY();
-        });
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
-        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
-        	prevY = event.getY();
-        	prevX = event.getX();
-        });
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
     }
 
     static void setRoot(String fxml) throws IOException {

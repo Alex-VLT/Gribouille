@@ -20,7 +20,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.GribouilleController">
    <top>
       <MenuBar BorderPane.alignment="CENTER">
         <menus>
@@ -84,19 +84,19 @@
             <HBox prefHeight="30.0" prefWidth="143.0" GridPane.columnIndex="1">
                <children>
                   <Label prefHeight="30.0" prefWidth="27.0" text="Y :" />
-                  <Label prefHeight="30.0" prefWidth="96.0" text="0" />
+                  <Label fx:id="y" prefHeight="30.0" prefWidth="96.0" text="0" />
                </children>
             </HBox>
             <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
                <children>
                   <Label prefHeight="30.0" prefWidth="76.0" text="Épaisseur :" />
-                  <Label prefHeight="41.0" prefWidth="55.0" text="3" />
+                  <Label fx:id="epaisseur" prefHeight="41.0" prefWidth="55.0" text="3" />
                </children>
             </HBox>
             <HBox prefHeight="30.0" prefWidth="14.0">
                <children>
                   <Label prefHeight="43.0" prefWidth="48.0" text="X  :" />
-                  <Label prefHeight="30.0" prefWidth="94.0" text="0" />
+                  <Label fx:id="x" prefHeight="30.0" prefWidth="94.0" text="0" />
                </children>
             </HBox>
             <Label prefHeight="31.0" prefWidth="66.0" text="Outil" GridPane.columnIndex="3" />
@@ -105,28 +105,28 @@
       </GridPane>
    </bottom>
    <center>
-      <Pane BorderPane.alignment="CENTER">
-          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0"/>
+      <Pane fx:id="pane" BorderPane.alignment="CENTER">
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" onMouseMoved="#onMouseMoved"/>
       </Pane>
    </center>
    <right>
       <VBox prefHeight="592.0" prefWidth="168.0" BorderPane.alignment="CENTER">
          <children>
-            <ColorPicker prefHeight="26.0" prefWidth="160.0" />
+            <ColorPicker fx:id="colorpicker" prefHeight="26.0" prefWidth="160.0" />
             <TilePane alignment="TOP_CENTER" prefHeight="552.0" prefWidth="168.0" style="-fx-background-color: lightgrey;" VBox.vgrow="ALWAYS">
                <children>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#fc0602" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0">
+                  <Rectangle fx:id="rectangle1" arcHeight="5.0" arcWidth="5.0" fill="#fc0602" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0">
                      <TilePane.margin>
                         <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
                      </TilePane.margin>
                   </Rectangle>
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#3fff1f" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#0400fc" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#1ffffb" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f508d5" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eeff00" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle2" arcHeight="5.0" arcWidth="5.0" fill="#3fff1f" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle3" arcHeight="5.0" arcWidth="5.0" fill="#0400fc" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle4" arcHeight="5.0" arcWidth="5.0" fill="#1ffffb" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle5" arcHeight="5.0" arcWidth="5.0" fill="#f508d5" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle6" arcHeight="5.0" arcWidth="5.0" fill="#eeff00" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle7" arcHeight="5.0" arcWidth="5.0" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle8" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
                </children>
             </TilePane>
          </children>
