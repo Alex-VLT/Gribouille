@@ -20,116 +20,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.GribouilleController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.Controller">
    <top>
-      <MenuBar BorderPane.alignment="CENTER">
-        <menus>
-          <Menu mnemonicParsing="false" text="Dessin">
-            <items>
-                  <MenuItem mnemonicParsing="false" text="Charger" />
-                  <MenuItem mnemonicParsing="false" text="Sauvegarder" />
-              <MenuItem mnemonicParsing="false" text="Exporter" />
-                  <SeparatorMenuItem mnemonicParsing="false" />
-                  <MenuItem mnemonicParsing="false" text="Quitter" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Outils">
-            <items>
-                  <Menu mnemonicParsing="false" text="Epaisseur">
-                    <items>
-                        <RadioMenuItem mnemonicParsing="false" text="1">
-                           <toggleGroup>
-                              <ToggleGroup fx:id="épaisseur" />
-                           </toggleGroup>
-                        </RadioMenuItem>
-                        <RadioMenuItem mnemonicParsing="false" text="2" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="3" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="4" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="5" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="6" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="7" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="8" toggleGroup="$épaisseur" />
-                        <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$épaisseur" />
-                    </items>
-                  </Menu>
-                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
-                     <toggleGroup>
-                        <ToggleGroup fx:id="Outils" />
-                     </toggleGroup>
-                  </RadioMenuItem>
-                  <RadioMenuItem mnemonicParsing="false" text="Etoile" toggleGroup="$Outils" />
-            </items>
-          </Menu>
-          <Menu mnemonicParsing="false" text="Aide">
-            <items>
-              <MenuItem mnemonicParsing="false" text="À propos" />
-            </items>
-          </Menu>
-        </menus>
-      </MenuBar>
+      <fx:include source="menus.fxml" fx:id="menusPartie"/>
    </top>
    <bottom>
-      <GridPane BorderPane.alignment="CENTER">
-        <columnConstraints>
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="108.0" minWidth="10.0" prefWidth="89.0" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="207.0" minWidth="10.0" prefWidth="160.0" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="244.0" minWidth="10.0" prefWidth="159.0" />
-          <ColumnConstraints hgrow="SOMETIMES" maxWidth="126.0" minWidth="10.0" prefWidth="95.0" />
-            <ColumnConstraints hgrow="SOMETIMES" maxWidth="172.0" minWidth="10.0" prefWidth="163.0" />
-        </columnConstraints>
-        <rowConstraints>
-          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-        </rowConstraints>
-         <children>
-            <HBox prefHeight="30.0" prefWidth="143.0" GridPane.columnIndex="1">
-               <children>
-                  <Label prefHeight="30.0" prefWidth="27.0" text="Y :" />
-                  <Label fx:id="y" prefHeight="30.0" prefWidth="96.0" text="0" />
-               </children>
-            </HBox>
-            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
-               <children>
-                  <Label prefHeight="30.0" prefWidth="76.0" text="Épaisseur :" />
-                  <Label fx:id="epaisseur" prefHeight="41.0" prefWidth="55.0" text="3" />
-               </children>
-            </HBox>
-            <HBox prefHeight="30.0" prefWidth="14.0">
-               <children>
-                  <Label prefHeight="43.0" prefWidth="48.0" text="X  :" />
-                  <Label fx:id="x" prefHeight="30.0" prefWidth="94.0" text="0" />
-               </children>
-            </HBox>
-            <Label prefHeight="31.0" prefWidth="66.0" text="Outil" GridPane.columnIndex="3" />
-            <Label text="Couleur" GridPane.columnIndex="4" />
-         </children>
-      </GridPane>
+      <fx:include source="statut.fxml" fx:id="statutPartie"/>
    </bottom>
    <center>
-      <Pane fx:id="pane" BorderPane.alignment="CENTER">
-          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" onMouseMoved="#onMouseMoved"/>
-      </Pane>
+      <fx:include source="dessin.fxml" fx:id="dessinPartie"/>
    </center>
    <right>
-      <VBox prefHeight="592.0" prefWidth="168.0" BorderPane.alignment="CENTER">
-         <children>
-            <ColorPicker fx:id="colorpicker" prefHeight="26.0" prefWidth="160.0" />
-            <TilePane alignment="TOP_CENTER" prefHeight="552.0" prefWidth="168.0" style="-fx-background-color: lightgrey;" VBox.vgrow="ALWAYS">
-               <children>
-                  <Rectangle fx:id="rectangle1" arcHeight="5.0" arcWidth="5.0" fill="#fc0602" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0">
-                     <TilePane.margin>
-                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-                     </TilePane.margin>
-                  </Rectangle>
-                  <Rectangle fx:id="rectangle2" arcHeight="5.0" arcWidth="5.0" fill="#3fff1f" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle3" arcHeight="5.0" arcWidth="5.0" fill="#0400fc" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle4" arcHeight="5.0" arcWidth="5.0" fill="#1ffffb" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle5" arcHeight="5.0" arcWidth="5.0" fill="#f508d5" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle6" arcHeight="5.0" arcWidth="5.0" fill="#eeff00" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle7" arcHeight="5.0" arcWidth="5.0" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-                  <Rectangle fx:id="rectangle8" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
-               </children>
-            </TilePane>
-         </children>
-      </VBox>
+     <fx:include source="couleurs.fxml" fx:id="couleursPartie"/>
    </right>
 </BorderPane>

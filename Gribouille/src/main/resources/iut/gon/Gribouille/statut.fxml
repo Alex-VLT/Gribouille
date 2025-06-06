@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.ColorPicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Menu?>
+<?import javafx.scene.control.MenuBar?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.RadioMenuItem?>
+<?import javafx.scene.control.SeparatorMenuItem?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Rectangle?>
+
+<GridPane BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.StatutController">
+        <columnConstraints>
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="108.0" minWidth="10.0" prefWidth="89.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="207.0" minWidth="10.0" prefWidth="160.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="244.0" minWidth="10.0" prefWidth="159.0" />
+          <ColumnConstraints hgrow="SOMETIMES" maxWidth="126.0" minWidth="10.0" prefWidth="95.0" />
+            <ColumnConstraints hgrow="SOMETIMES" maxWidth="172.0" minWidth="10.0" prefWidth="163.0" />
+        </columnConstraints>
+        <rowConstraints>
+          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+        </rowConstraints>
+         <children>
+            <HBox prefHeight="30.0" prefWidth="143.0" GridPane.columnIndex="1">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="27.0" text="Y :" />
+                  <Label fx:id="y" prefHeight="30.0" prefWidth="96.0" text="0" />
+               </children>
+            </HBox>
+            <HBox prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="2">
+               <children>
+                  <Label prefHeight="30.0" prefWidth="76.0" text="Épaisseur :" />
+                  <Label fx:id="labelEpaisseur" prefHeight="41.0" prefWidth="55.0" text="3" />
+               </children>
+            </HBox>
+            <HBox prefHeight="30.0" prefWidth="14.0">
+               <children>
+                  <Label prefHeight="43.0" prefWidth="48.0" text="X  :" />
+                  <Label fx:id="x" prefHeight="30.0" prefWidth="94.0" text="0" />
+               </children>
+            </HBox>
+            <Label prefHeight="31.0" prefWidth="66.0" fx:id="outil" text="Outil" GridPane.columnIndex="3" />
+            <Label text="Couleur" GridPane.columnIndex="4" />
+         </children>
+      </GridPane>
