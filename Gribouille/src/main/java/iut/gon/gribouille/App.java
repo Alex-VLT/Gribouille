@@ -39,7 +39,7 @@ public class App extends Application {
         stage.setScene(scene);
         stage.show();
         stage.setOnCloseRequest(event -> {
-        	if (!Dialogues.confirmation()) {
+        	if (!controller.onQuitter()) {
         		event.consume();
         	}
         });

@@ -20,17 +20,17 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.GribouilleController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.GribouilleController">
    <top>
-      <fx:include source="menus.fxml" fx:id="menus"/>
+      <fx:include source="menus.fxml" fx:id="menusPartie"/>
    </top>
    <bottom>
-      <fx:include source="statut.fxml" fx:id="statut"/>
+      <fx:include source="statut.fxml" fx:id="statutPartie"/>
    </bottom>
    <center>
-      <fx:include source="dessin.fxml" fx:id="dessin"/>
+      <fx:include source="dessin.fxml" fx:id="dessinPartie"/>
    </center>
    <right>
-     <fx:include source="couleurs.fxml" fx:id="couleurs"/>
+     <fx:include source="couleurs.fxml" fx:id="couleursPartie"/>
    </right>
 </BorderPane>

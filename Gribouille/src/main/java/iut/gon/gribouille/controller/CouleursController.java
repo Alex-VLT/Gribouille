@@ -1,10 +1,14 @@
 package iut.gon.gribouille.controller;
 
+import java.net.URL;
+import java.util.ResourceBundle;
+
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.ColorPicker;
 import javafx.scene.shape.Rectangle;
 
-public class CouleursController {
+public class CouleursController implements Initializable {
 	
 	@FXML
 	public Rectangle rectangle1;
@@ -37,6 +41,11 @@ public class CouleursController {
 	
 	public void setController(GribouilleController controller) {
 		this.controller = controller;
+	}
+
+	@Override
+	public void initialize(URL location, ResourceBundle resources) {
+		
 	}
 
 }

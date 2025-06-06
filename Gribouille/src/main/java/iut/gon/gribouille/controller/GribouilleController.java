@@ -3,6 +3,7 @@ package iut.gon.gribouille.controller;
 import java.net.URL;
 import java.util.ResourceBundle;
 
+import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
@@ -21,28 +22,28 @@ import javafx.scene.shape.Rectangle;
 
 public class GribouilleController implements Initializable {
 	
-	private final SimpleDoubleProperty prevY = new SimpleDoubleProperty();
-	private final SimpleDoubleProperty prevX = new SimpleDoubleProperty();
+	public final SimpleDoubleProperty prevY = new SimpleDoubleProperty();
+	public final SimpleDoubleProperty prevX = new SimpleDoubleProperty();
 	
-	private Trace trace;
+	public Trace trace;
 	
-	private Dessin dessin;
+	public Dessin dessin;
 	
 	private final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
 	
 	private final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	@FXML
-	private MenusController menusController;
+	private MenusController menusPartieController;
 	
 	@FXML
-	private StatutController statutController;
+	private StatutController statutPartieController;
 	
 	@FXML
-	private DessinController dessinController;
+	private DessinController dessinPartieController;
 	
 	@FXML
-	private CouleursController couleursController;
+	private CouleursController couleursPartieController;
 	
 	
 	
@@ -51,51 +52,40 @@ public class GribouilleController implements Initializable {
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		couleursController.setController(this);
-		menusController.setController(this);
-		statutController.setController(this);
-		dessinController.setController(this);
-		canvas.widthProperty().bind(pane.widthProperty());
-		canvas.heightProperty().bind(pane.heightProperty());
-		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
-			for(Figure figure : dessin.getFigures()) {
-				for (int i = 1; i < figure.getPoints().size(); i++) {
-					canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i-1).getX(), figure.getPoints().get(i-1).getY(), figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY());
-				}
-			}
-		});
-		canvas.heightProperty().addListener((obs, oldVal, newVal) -> {
-			for(Figure figure : dessin.getFigures()) {
-				for (int i = 1; i < figure.getPoints().size(); i++) {
-					canvas.getGraphicsContext2D().strokeLine(figure.getPoints().get(i-1).getX(), figure.getPoints().get(i-1).getY(), figure.getPoints().get(i).getX(), figure.getPoints().get(i).getY());
-				}
-			}
-		});
-		x.textProperty().bind(prevX.asString());
-		y.textProperty().bind(prevY.asString());
+		couleursPartieController.setController(this);
+		menusPartieController.setController(this);
+		statutPartieController.setController(this);
+		dessinPartieController.setController(this);
+		
+		
+		
 	}
 	
-	public void onMousePressed(MouseEvent event) {
+	
+	public boolean onQuitter() {
+		return Dialogues.confirmation();
+	}
+	
+	public void setDessin(Dessin dessin) {
+		this.dessin = dessin;
+	}
+	
+	public void onMousePress(MouseEvent event) {
 		trace = new Trace(1,"black",event.getX(),event.getY());
 		prevY.set(event.getY());
 		prevX.set(event.getX());
 		dessin.addFigure(trace);
 	}
 	
-	public void onMouseDragged(MouseEvent event) {
+	public void onMouseMove(MouseEvent event) {
+		prevY.set(event.getY());
+		prevX.set(event.getX());
+	}
+	
+	public void onMouseDrag(MouseEvent event) {
 		trace.addPoint(event.getX(),event.getY());
 		prevY.set(event.getY());
 		prevX.set(event.getX());
-		canvas.getGraphicsContext2D().strokeLine(trace.getPoints().get(trace.getPoints().size()-2).getX(), trace.getPoints().get(trace.getPoints().size()-2).getY(), event.getX(), event.getY());
+		dessinPartieController.canvas.getGraphicsContext2D().strokeLine(trace.getPoints().get(trace.getPoints().size()-2).getX(), trace.getPoints().get(trace.getPoints().size()-2).getY(), event.getX(), event.getY());
 	}
-	
-	public void onMouseMoved(MouseEvent event) {
-		prevY.set(event.getY());
-		prevX.set(event.getX());
-	}
-	
-	public void setDessin(Dessin dessin) {
-		this.dessin = dessin;
-	}
-
 }
