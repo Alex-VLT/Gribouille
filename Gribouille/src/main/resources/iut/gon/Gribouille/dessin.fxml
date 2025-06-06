@@ -1,0 +1,3 @@
+<Pane fx:id="pane" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.DessinController">
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" onMouseMoved="#onMouseMoved"/>
+      </Pane>

@@ -13,6 +13,7 @@ import javafx.scene.layout.Pane;
 import java.io.IOException;
 
 import iut.gon.gribouille.Dialogues;
+import iut.gon.gribouille.controller.GribouilleController;
 import iut.gon.gribouille.modele.Dessin;
 
 /**

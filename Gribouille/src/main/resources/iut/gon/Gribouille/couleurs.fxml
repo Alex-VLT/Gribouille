@@ -1,0 +1,21 @@
+ <VBox prefHeight="592.0" prefWidth="168.0" BorderPane.alignment="CENTER" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1" fx:controller="iut.gon.gribouille.controller.CouleursController" >
+         <children>
+            <ColorPicker fx:id="colorpicker" prefHeight="26.0" prefWidth="160.0" />
+            <TilePane alignment="TOP_CENTER" prefHeight="552.0" prefWidth="168.0" style="-fx-background-color: lightgrey;" VBox.vgrow="ALWAYS">
+               <children>
+                  <Rectangle fx:id="rectangle1" arcHeight="5.0" arcWidth="5.0" fill="#fc0602" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0">
+                     <TilePane.margin>
+                        <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
+                     </TilePane.margin>
+                  </Rectangle>
+                  <Rectangle fx:id="rectangle2" arcHeight="5.0" arcWidth="5.0" fill="#3fff1f" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle3" arcHeight="5.0" arcWidth="5.0" fill="#0400fc" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle4" arcHeight="5.0" arcWidth="5.0" fill="#1ffffb" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle5" arcHeight="5.0" arcWidth="5.0" fill="#f508d5" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle6" arcHeight="5.0" arcWidth="5.0" fill="#eeff00" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle7" arcHeight="5.0" arcWidth="5.0" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+                  <Rectangle fx:id="rectangle8" arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="64.0" stroke="BLACK" strokeType="INSIDE" width="69.0" />
+               </children>
+            </TilePane>
+         </children>
+      </VBox>

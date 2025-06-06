@@ -1,4 +1,4 @@
-package iut.gon.gribouille;
+package iut.gon.gribouille.controller;
 
 import java.net.URL;
 import java.util.ResourceBundle;
@@ -7,6 +7,8 @@ import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
 import javafx.beans.property.SimpleDoubleProperty;
+import javafx.beans.property.SimpleIntegerProperty;
+import javafx.beans.property.SimpleObjectProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.canvas.Canvas;
@@ -14,6 +16,7 @@ import javafx.scene.control.ColorPicker;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class GribouilleController implements Initializable {
@@ -25,51 +28,33 @@ public class GribouilleController implements Initializable {
 	
 	private Dessin dessin;
 	
-	@FXML
-	private Label y;
+	private final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
+	
+	private final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	@FXML
-	private Label x;
+	private MenusController menusController;
 	
 	@FXML
-	private Label epaisseur;
+	private StatutController statutController;
 	
 	@FXML
-	private Pane pane;
+	private DessinController dessinController;
 	
 	@FXML
-	private Canvas canvas;
+	private CouleursController couleursController;
 	
-	@FXML
-	private ColorPicker colorpicker;
 	
-	@FXML
-	private Rectangle rectangle1;
 	
-	@FXML
-	private Rectangle rectangle2;
 	
-	@FXML
-	private Rectangle rectangle3;
-	
-	@FXML
-	private Rectangle rectangle4;
-	
-	@FXML
-	private Rectangle rectangle5;
-	
-	@FXML
-	private Rectangle rectangle6;
-	
-	@FXML
-	private Rectangle rectangle7;
-	
-	@FXML
-	private Rectangle rectangle8;
 	
 	
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
+		couleursController.setController(this);
+		menusController.setController(this);
+		statutController.setController(this);
+		dessinController.setController(this);
 		canvas.widthProperty().bind(pane.widthProperty());
 		canvas.heightProperty().bind(pane.heightProperty());
 		canvas.widthProperty().addListener((obs, oldVal, newVal) -> {
