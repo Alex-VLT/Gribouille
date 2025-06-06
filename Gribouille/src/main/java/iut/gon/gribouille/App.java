@@ -4,6 +4,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
 
 import java.io.IOException;
 
@@ -15,6 +18,8 @@ import iut.gon.gribouille.Dialogues;
 public class App extends Application {
 
     private static Scene scene;
+    private double prevY;
+    private double prevX;
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -25,6 +30,16 @@ public class App extends Application {
         	if (!Dialogues.confirmation()) {
         		event.consume();
         	}
+        });
+        Canvas dessin = (Canvas) scene.lookup("Canvas");
+        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
+        	prevX = event.getX();
+        	prevY = event.getY();
+        });
+        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
+        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
+        	prevY = event.getY();
+        	prevX = event.getX();
         });
     }
 

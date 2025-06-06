@@ -106,7 +106,7 @@
    </bottom>
    <center>
       <Pane BorderPane.alignment="CENTER">
-          <Canvas fx:id="monCanvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0"/>
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0"/>
       </Pane>
    </center>
    <right>
