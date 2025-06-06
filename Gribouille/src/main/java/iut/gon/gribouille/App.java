@@ -3,9 +3,12 @@ import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.scene.shape.Circle;
 
 import java.io.IOException;
 
@@ -15,27 +18,35 @@ import iut.gon.gribouille.Dialogues;
  * JavaFX App
  */
 public class App extends Application {
-	private double prevX;
-	private double prevY;
 
     private static Scene scene;
+    private double prevY;
+    private double prevX;
 
     @Override
     public void start(Stage stage) throws IOException {
         scene = new Scene(loadFXML("CadreGribouille"), 640, 480);
         stage.setScene(scene);
         stage.show();
-        Canvas dessin = (Canvas) scene.lookup("canvas");
-        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
-        	prevX = event.getSceneX();
-        	prevY = event.getSceneY();
-        });
-        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
-        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
-        });
         stage.setOnCloseRequest(event -> {
         	if (!Dialogues.confirmation()) {
         		event.consume();
+        	}
+        });
+        Canvas dessin = (Canvas) scene.lookup("#canvas");
+        dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
+        	prevX = event.getX();
+        	prevY = event.getY();
+        });
+        dessin.addEventHandler(MouseEvent.MOUSE_DRAGGED, event -> {
+        	dessin.getGraphicsContext2D().strokeLine(prevX, prevY, event.getX(), event.getY());
+        	prevY = event.getY();
+        	prevX = event.getX();
+        });
+        Pane pane = (Pane) dessin.getParent();
+        pane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+        	if (event.getButton() == MouseButton.SECONDARY) {
+        		Circle cercle = new Circle(5);
         	}
         });
     }
