@@ -106,7 +106,7 @@
    </bottom>
    <center>
       <Pane fx:id="pane" BorderPane.alignment="CENTER">
-          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged"/>
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0" onMousePressed="#onMousePressed" onMouseDragged="#onMouseDragged" onMouseMoved="#onMouseMoved"/>
       </Pane>
    </center>
    <right>

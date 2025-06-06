@@ -42,6 +42,7 @@ public class App extends Application {
         		event.consume();
         	}
         });
+        stage.titleProperty().bind(dessin.nomDuFichierProperty());
     }
 
     static void setRoot(String fxml) throws IOException {
