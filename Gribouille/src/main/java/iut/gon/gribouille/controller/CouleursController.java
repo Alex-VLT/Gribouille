@@ -6,9 +6,15 @@ import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ColorPicker;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
 public class CouleursController implements Initializable {
+	
+	@FXML
+	public VBox vbox;
 	
 	@FXML
 	public Rectangle rectangle1;
@@ -45,7 +51,16 @@ public class CouleursController implements Initializable {
 
 	@Override
 	public void initialize(URL location, ResourceBundle resources) {
-		
+		vbox.addEventHandler(MouseEvent.MOUSE_CLICKED, event -> {
+			if (event.getTarget() instanceof Rectangle) {
+				Rectangle rect = (Rectangle) event.getTarget();
+				controller.setCouleur((Color) rect.getFill());
+			}
+		});
+	}
+	
+	public void setCouleur(Color couleur) {
+		controller.dessinPartieController.canvas.getGraphicsContext2D().setStroke(couleur);
 	}
 
 }

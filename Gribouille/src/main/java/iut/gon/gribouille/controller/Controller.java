@@ -69,7 +69,7 @@ public class Controller implements Initializable {
 	}
 	
 	public void onMousePress(MouseEvent event) {
-		outilActuelle.onMoussPress(event);
+		outilActuelle.onMousePress(event);
 	}
 	
 	public void onMouseMove(MouseEvent event) {
@@ -94,5 +94,10 @@ public class Controller implements Initializable {
 	public void setEpaisseur(int epaisseur) {
 		this.epaisseur.set(epaisseur);
 		dessinPartieController.setEpaisseur(epaisseur);
+	}
+	
+	public void setCouleur(Color couleur) {
+		this.couleur.set(couleur);
+		this.couleursPartieController.setCouleur(couleur);
 	}
 }
