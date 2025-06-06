@@ -92,12 +92,15 @@ public class MenusController implements Initializable{
 		});
 	}
 	
-	public void sauvegarder() {
+	public void sauvegarder() throws Exception {
 		FileChooser file = new FileChooser();
 		File fichier = file.showSaveDialog(null);
 		if (fichier != null) {
 			controller.dessin.setNomDuFichier(fichier.getName());
 			controller.dessin.sauveSous(fichier.getAbsolutePath());
+		}
+		else { 
+			throw new Exception();
 		}
 		
 	}
@@ -116,6 +119,11 @@ public class MenusController implements Initializable{
 			throw new Exception();
 		}
 		
+	}
+	
+	public void effacer() {
+		controller.dessinPartieController.efface();
+		controller.dessin.getFigures().clear();
 	}
 
 }

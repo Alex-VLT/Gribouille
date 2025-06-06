@@ -29,6 +29,7 @@
               <MenuItem mnemonicParsing="false" text="Exporter" />
                   <SeparatorMenuItem mnemonicParsing="false" />
                   <MenuItem mnemonicParsing="false" text="Quitter" onAction="#onQuitter" />
+                  <MenuItem mnemonicParsing="false" text="Effacer Le Dessin" onAction="#effacer"/> 
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Outils">

@@ -3,7 +3,6 @@ package iut.gon.gribouille;
 import java.util.Optional;
 
 import iut.gon.gribouille.controller.Controller;
-import javafx.application.Platform;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.ButtonType;
@@ -35,21 +34,24 @@ public class Dialogues {
 		alerte.setTitle("Confirmation de Sauvegarde");
 		alerte.setHeaderText("Voulez-vous sauvegardez ?");
 		alerte.setContentText("Cette action est irréversible.");
-		alerte.getButtonTypes().clear();
 		alerte.getButtonTypes().setAll(oui,non,pasQuitter);
 		Optional<ButtonType> result = alerte.showAndWait();
-		if (result == null) {
+		if (!result.isPresent()) {
 			return false;
 		}
 		else if (result.get() == oui) {
-			Platform.exit();
 			return true;
 		}
 		else if (result.get() == non) {
-			controller.menusPartieController.sauvegarder();
-			Platform.exit();
-			return true;
+			try {
+				controller.menusPartieController.sauvegarder();
+				return true;
+			} catch (Exception e) {
+				return false;
+			}
 		}
-		return false;
+		else {
+			return false;
+		}
 	}
 }
