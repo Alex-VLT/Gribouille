@@ -15,7 +15,7 @@ public class OutilEtoile extends Outil {
 
 	@Override
 	public void onMoussPress(MouseEvent event) {
-		trace = new Trace(1,"black",event.getX(),event.getY());
+		trace = new Trace(controller.epaisseur.get(),"black",event.getX(),event.getY());
 		controller.dessin.addFigure(trace);
 	}
 

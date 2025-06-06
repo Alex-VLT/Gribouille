@@ -30,9 +30,9 @@ public class Controller implements Initializable {
 	
 	public Dessin dessin;
 	
-	private final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
+	public final SimpleObjectProperty<Color> couleur = new SimpleObjectProperty<>(Color.BLACK);
 	
-	private final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
+	public final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	@FXML
 	public MenusController menusPartieController;
@@ -89,5 +89,10 @@ public class Controller implements Initializable {
 	public void onEtoile() {
 		this.outilActuelle = new OutilEtoile(this);
 		statutPartieController.outil.setText("Etoile");
+	}
+	
+	public void setEpaisseur(int epaisseur) {
+		this.epaisseur.set(epaisseur);
+		dessinPartieController.setEpaisseur(epaisseur);
 	}
 }
