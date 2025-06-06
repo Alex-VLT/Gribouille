@@ -18,9 +18,9 @@ public class DessinController implements Initializable {
 	@FXML
 	public Canvas canvas;
 	
-	private GribouilleController controller;
+	private Controller controller;
 	
-	public void setController(GribouilleController controller) {
+	public void setController(Controller controller) {
 		this.controller = controller;
 	}
 

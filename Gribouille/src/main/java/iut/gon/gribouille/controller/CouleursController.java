@@ -37,9 +37,9 @@ public class CouleursController implements Initializable {
 	@FXML
 	public ColorPicker colorpicker;
 	
-	private GribouilleController controller;
+	private Controller controller;
 	
-	public void setController(GribouilleController controller) {
+	public void setController(Controller controller) {
 		this.controller = controller;
 	}
 

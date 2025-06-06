@@ -13,7 +13,7 @@ import javafx.scene.layout.Pane;
 import java.io.IOException;
 
 import iut.gon.gribouille.Dialogues;
-import iut.gon.gribouille.controller.GribouilleController;
+import iut.gon.gribouille.controller.Controller;
 import iut.gon.gribouille.modele.Dessin;
 
 /**
@@ -25,7 +25,7 @@ public class App extends Application {
     private double prevY;
     private double prevX;
     
-    private GribouilleController controller;
+    private Controller controller;
 
     @Override
     public void start(Stage stage) throws IOException {

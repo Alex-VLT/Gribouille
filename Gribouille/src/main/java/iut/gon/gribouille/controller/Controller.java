@@ -7,6 +7,8 @@ import iut.gon.gribouille.Dialogues;
 import iut.gon.gribouille.modele.Dessin;
 import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
+import iut.gon.gribouille.outil.Outil;
+import iut.gon.gribouille.outil.OutilCrayon;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -20,12 +22,10 @@ import javafx.scene.layout.Pane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 
-public class GribouilleController implements Initializable {
+public class Controller implements Initializable {
 	
 	public final SimpleDoubleProperty prevY = new SimpleDoubleProperty();
 	public final SimpleDoubleProperty prevX = new SimpleDoubleProperty();
-	
-	public Trace trace;
 	
 	public Dessin dessin;
 	
@@ -34,19 +34,18 @@ public class GribouilleController implements Initializable {
 	private final SimpleIntegerProperty epaisseur = new SimpleIntegerProperty(1);
 	
 	@FXML
-	private MenusController menusPartieController;
+	public MenusController menusPartieController;
 	
 	@FXML
-	private StatutController statutPartieController;
+	public StatutController statutPartieController;
 	
 	@FXML
-	private DessinController dessinPartieController;
+	public DessinController dessinPartieController;
 	
 	@FXML
-	private CouleursController couleursPartieController;
+	public CouleursController couleursPartieController;
 	
-	
-	
+	private Outil outilActuelle;
 	
 	
 	
@@ -56,9 +55,7 @@ public class GribouilleController implements Initializable {
 		menusPartieController.setController(this);
 		statutPartieController.setController(this);
 		dessinPartieController.setController(this);
-		
-		
-		
+		outilActuelle = new OutilCrayon(this);
 	}
 	
 	
@@ -71,10 +68,7 @@ public class GribouilleController implements Initializable {
 	}
 	
 	public void onMousePress(MouseEvent event) {
-		trace = new Trace(1,"black",event.getX(),event.getY());
-		prevY.set(event.getY());
-		prevX.set(event.getX());
-		dessin.addFigure(trace);
+		outilActuelle.onMoussPress(event);
 	}
 	
 	public void onMouseMove(MouseEvent event) {
@@ -83,9 +77,6 @@ public class GribouilleController implements Initializable {
 	}
 	
 	public void onMouseDrag(MouseEvent event) {
-		trace.addPoint(event.getX(),event.getY());
-		prevY.set(event.getY());
-		prevX.set(event.getX());
-		dessinPartieController.canvas.getGraphicsContext2D().strokeLine(trace.getPoints().get(trace.getPoints().size()-2).getX(), trace.getPoints().get(trace.getPoints().size()-2).getY(), event.getX(), event.getY());
+		outilActuelle.onMouseDrag(event);
 	}
 }

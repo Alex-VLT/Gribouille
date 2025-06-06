@@ -17,9 +17,9 @@ public class StatutController implements Initializable{
 	@FXML
 	public Label labelEpaisseur;
 	
-	private GribouilleController controller;
+	private Controller controller;
 	
-	public void setController(GribouilleController controller) {
+	public void setController(Controller controller) {
 		this.controller = controller;
 		x.textProperty().bind(controller.prevX.asString());
 		y.textProperty().bind(controller.prevY.asString());

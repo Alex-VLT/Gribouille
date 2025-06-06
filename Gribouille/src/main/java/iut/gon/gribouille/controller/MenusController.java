@@ -7,9 +7,9 @@ import javafx.application.Platform;
 import javafx.fxml.Initializable;
 
 public class MenusController implements Initializable{
-	private GribouilleController controller;
+	private Controller controller;
 	
-	public void setController(GribouilleController controller) {
+	public void setController(Controller controller) {
 		this.controller = controller;
 	}
 	
