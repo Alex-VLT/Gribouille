@@ -18,6 +18,7 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.canvas.Canvas?>
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="500.0" minWidth="700.0" xmlns="http://javafx.com/javafx/18" xmlns:fx="http://javafx.com/fxml/1">
    <top>
@@ -105,6 +106,7 @@
    </bottom>
    <center>
       <Pane BorderPane.alignment="CENTER">
+      		    <Canvas fx:id="canvas" width="400.0" height="300.0" />
       </Pane>
    </center>
    <right>

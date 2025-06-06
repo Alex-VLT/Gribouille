@@ -22,6 +22,7 @@ public class App extends Application {
     private static Scene scene;
     private double prevY;
     private double prevX;
+    
 
     @Override
     public void start(Stage stage) throws IOException {
@@ -33,7 +34,7 @@ public class App extends Application {
         		event.consume();
         	}
         });
-        Canvas dessin = (Canvas) scene.lookup("#canvas");
+        Canvas dessin = (Canvas) scene.lookup("Canvas");
         dessin.addEventHandler(MouseEvent.MOUSE_PRESSED, event -> {
         	prevX = event.getX();
         	prevY = event.getY();
@@ -47,6 +48,10 @@ public class App extends Application {
         pane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
         	if (event.getButton() == MouseButton.SECONDARY) {
         		Circle cercle = new Circle(5);
+        		cercle.setCenterY(event.getY());
+        		cercle.setCenterX(event.getX());
+        		cercle.setMouseTransparent(true);
+        		pane.getChildren().add(cercle);
         	}
         });
     }
