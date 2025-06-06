@@ -1,19 +1,18 @@
 package iut.gon.gribouille;
 import javafx.application.Application;
+import javafx.beans.binding.Bindings;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
+
 import javafx.scene.input.KeyEvent;
-import javafx.scene.input.MouseEvent;
+
 import javafx.stage.Stage;
-import javafx.scene.canvas.Canvas;
-import javafx.scene.input.MouseEvent;
-import javafx.scene.layout.Pane;
+
 
 import java.io.IOException;
 
-import iut.gon.gribouille.Dialogues;
+
 import iut.gon.gribouille.controller.Controller;
 import iut.gon.gribouille.modele.Dessin;
 
@@ -23,9 +22,6 @@ import iut.gon.gribouille.modele.Dessin;
 public class App extends Application {
 
     private static Scene scene;
-    private double prevY;
-    private double prevX;
-    
     private Controller controller;
 
     @Override
@@ -48,6 +44,15 @@ public class App extends Application {
         stage.addEventHandler(KeyEvent.KEY_PRESSED, event -> {
         	controller.onKeyPressed(event.getText());
         });
+        stage.titleProperty().bind(
+                Bindings.concat(
+                        Bindings.when(controller.dessin.estModifieProperty())
+                        .then("*")
+                        .otherwise(""), 
+                        controller.dessin.nomDuFichierProperty()
+                        )
+                );
+
     }
 
     static void setRoot(String fxml) throws IOException {

@@ -1,5 +1,6 @@
 package iut.gon.gribouille.controller;
 
+import java.io.File;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -12,6 +13,7 @@ import javafx.scene.control.MenuItem;
 import javafx.scene.control.RadioMenuItem;
 import javafx.scene.control.Toggle;
 import javafx.scene.control.ToggleGroup;
+import javafx.stage.FileChooser;
 
 public class MenusController implements Initializable{
 	
@@ -88,6 +90,32 @@ public class MenusController implements Initializable{
 		        controller.setEpaisseur(epaisseur);
 			}
 		});
+	}
+	
+	public void sauvegarder() {
+		FileChooser file = new FileChooser();
+		File fichier = file.showSaveDialog(null);
+		if (fichier != null) {
+			controller.dessin.setNomDuFichier(fichier.getName());
+			controller.dessin.sauveSous(fichier.getAbsolutePath());
+		}
+		
+	}
+	
+	public void charger() throws Exception {
+		FileChooser file = new FileChooser();
+		File fichier = file.showOpenDialog(null);
+		
+		if (fichier != null) {
+			controller.dessinPartieController.efface();
+			controller.dessin.getFigures().clear();
+			controller.dessin.charge(fichier.getAbsolutePath());
+			controller.dessinPartieController.redessine();
+		}
+		else {
+			throw new Exception();
+		}
+		
 	}
 
 }

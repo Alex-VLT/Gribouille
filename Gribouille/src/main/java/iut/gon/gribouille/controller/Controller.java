@@ -61,7 +61,12 @@ public class Controller implements Initializable {
 	
 	
 	public boolean onQuitter() {
-		return Dialogues.confirmation();
+		if (dessin.getEstModifie()) {
+			return Dialogues.confirmationSauvegarder(this);
+		}
+		else {
+			return Dialogues.confirmation();
+		}
 	}
 	
 	public void setDessin(Dessin dessin) {

@@ -1,7 +1,9 @@
 package iut.gon.gribouille.modele;
 
+import java.io.PrintWriter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 /**
  Stocke une figure
@@ -18,6 +20,33 @@ public abstract class Figure {
     this.epaisseur = epaisseur;
     this.couleur = couleur;
   }
+  
+  Figure(Scanner scan) {
+	    epaisseur = scan.nextInt();
+	    couleur = scan.next();
+	    points = new ArrayList<>();
+	    int nb = scan.nextInt();
+	    while (nb > 0) {
+	      double x = scan.nextDouble();
+	      double y = scan.nextDouble();
+	      points.add(new Point(x, y));
+	      --nb;
+	    }
+  }
+  
+  public static Figure charge(String line) {
+	    Scanner scan = new Scanner(line);
+	    switch (scan.next()) {
+	      case "T" : return new Trace(scan);
+	      case "E" : return new Etoile(scan);
+	      default: throw new IllegalArgumentException("Type de figure inconnu");
+	    }
+	  }
+  
+  public void sauve(PrintWriter out) {
+	    out.printf("%d %s %d ",epaisseur, couleur, points.size());
+	    points.forEach(p->out.printf("%.1f %.1f ",p.getX(), p.getY()));
+	  }
 
   /**
    Retourne l'épaisseur du tracé de la figure

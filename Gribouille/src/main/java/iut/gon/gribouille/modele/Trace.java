@@ -1,5 +1,8 @@
 package iut.gon.gribouille.modele;
 
+import java.io.PrintWriter;
+import java.util.Scanner;
+
 /**
  Stocke une figure "Trace"
  */
@@ -32,5 +35,16 @@ public class Trace extends Figure {
   public Figure changeEpaisseur(int nouvelleEpaisseur) {
     Point dernier = points.get(points.size() - 1);
     return new Trace(nouvelleEpaisseur, couleur, dernier.getX(), dernier.getY());
+  }
+  
+  Trace(Scanner scan) {
+	    super(scan);
+	  }
+  
+  @Override
+  public void sauve(PrintWriter out) {
+    out.print("T ");
+    super.sauve(out);
+    out.println();
   }
 }
