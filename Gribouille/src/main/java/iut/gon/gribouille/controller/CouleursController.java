@@ -47,6 +47,7 @@ public class CouleursController implements Initializable {
 	
 	public void setController(Controller controller) {
 		this.controller = controller;
+		controller.couleur.bindBidirectional(colorpicker.valueProperty());
 	}
 
 	@Override
@@ -57,6 +58,7 @@ public class CouleursController implements Initializable {
 				controller.setCouleur((Color) rect.getFill());
 			}
 		});
+		
 	}
 	
 	public void setCouleur(Color couleur) {
