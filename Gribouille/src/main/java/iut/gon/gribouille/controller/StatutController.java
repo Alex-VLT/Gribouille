@@ -19,6 +19,9 @@ public class StatutController implements Initializable{
 	
 	private Controller controller;
 	
+	@FXML
+	public Label outil;
+	
 	public void setController(Controller controller) {
 		this.controller = controller;
 		x.textProperty().bind(controller.prevX.asString());

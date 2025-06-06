@@ -50,7 +50,7 @@
                   <Label fx:id="x" prefHeight="30.0" prefWidth="94.0" text="0" />
                </children>
             </HBox>
-            <Label prefHeight="31.0" prefWidth="66.0" text="Outil" GridPane.columnIndex="3" />
+            <Label prefHeight="31.0" prefWidth="66.0" fx:id="outil" text="Outil" GridPane.columnIndex="3" />
             <Label text="Couleur" GridPane.columnIndex="4" />
          </children>
       </GridPane>

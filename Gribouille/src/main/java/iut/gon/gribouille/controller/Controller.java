@@ -9,6 +9,7 @@ import iut.gon.gribouille.modele.Figure;
 import iut.gon.gribouille.modele.Trace;
 import iut.gon.gribouille.outil.Outil;
 import iut.gon.gribouille.outil.OutilCrayon;
+import iut.gon.gribouille.outil.OutilEtoile;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.beans.property.SimpleObjectProperty;
@@ -55,7 +56,7 @@ public class Controller implements Initializable {
 		menusPartieController.setController(this);
 		statutPartieController.setController(this);
 		dessinPartieController.setController(this);
-		outilActuelle = new OutilCrayon(this);
+		this.onCrayon();
 	}
 	
 	
@@ -78,5 +79,15 @@ public class Controller implements Initializable {
 	
 	public void onMouseDrag(MouseEvent event) {
 		outilActuelle.onMouseDrag(event);
+	}
+	
+	public void onCrayon() {
+		this.outilActuelle = new OutilCrayon(this);
+		statutPartieController.outil.setText("Crayon");
+	}
+	
+	public void onEtoile() {
+		this.outilActuelle = new OutilEtoile(this);
+		statutPartieController.outil.setText("Etoile");
 	}
 }

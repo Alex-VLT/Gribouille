@@ -50,12 +50,12 @@
                         <RadioMenuItem mnemonicParsing="false" text="9" toggleGroup="$épaisseur" />
                     </items>
                   </Menu>
-                  <RadioMenuItem mnemonicParsing="false" text="Crayon">
+                  <RadioMenuItem mnemonicParsing="false" text="Crayon" fx:id="crayon">
                      <toggleGroup>
-                        <ToggleGroup fx:id="Outils" />
+                        <ToggleGroup fx:id="outils" />
                      </toggleGroup>
                   </RadioMenuItem>
-                  <RadioMenuItem mnemonicParsing="false" text="Etoile" toggleGroup="$Outils" />
+                  <RadioMenuItem mnemonicParsing="false" text="Etoile" fx:id="etoile" toggleGroup="$outils" />
             </items>
           </Menu>
           <Menu mnemonicParsing="false" text="Aide">
