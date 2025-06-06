@@ -6,6 +6,7 @@ import javafx.scene.control.ButtonType;
 import javafx.scene.control.TextInputDialog;
 
 public class Dialogues {
+	
 	public static boolean confirmation() {
 		TextInputDialog boite_dialogue = new TextInputDialog();
 		boite_dialogue.setTitle("Confirmation de la fermeture de la fenêtre");

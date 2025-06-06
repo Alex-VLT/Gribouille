@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.canvas.Canvas?>
 <?import javafx.scene.control.ColorPicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.Menu?>
@@ -105,6 +106,7 @@
    </bottom>
    <center>
       <Pane BorderPane.alignment="CENTER">
+          <Canvas fx:id="canvas" layoutX="0.0" layoutY="0.0" width="400.0" height="300.0"/>
       </Pane>
    </center>
    <right>
